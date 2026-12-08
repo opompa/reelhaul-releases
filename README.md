@@ -6,17 +6,24 @@ repository exists so that a person with no GitHub account at all can download th
 
 ## Getting it
 
-| file | what it is | size |
-|---|---|---|
-| `ReelHaul_0.1.0_x64-setup.exe` | the recommended download. Small, because the download engine it needs and the video tools it occasionally needs are fetched by the app itself, when they are needed. | 2.8 MB |
-| `ReelHaul_0.1.0_x64.msi` | the same app as an MSI, for putting on several PCs with normal Windows deployment tools. | 4.0 MB |
+Open the **Releases** page of this repository and take the newest release's
+`ReelHaul_<version>_x64-setup.exe`. Each release carries that installer, the same program as an `.msi` for
+deployment tools, the digest of each in the release notes, and a small `latest.json` feed plus the signatures the
+app checks updates against.
 
-Both install for the signed-in user only — no administrator rights, no changes to other accounts on the PC. Windows
-asks nothing about a Microsoft account. The first run creates its own folder at
+The setup file is small - a few megabytes - because the download engine the app needs and the video tools it
+occasionally needs are fetched by the app itself, when they are needed.
+
+Every release installs for the signed-in user only - no administrator rights, no changes to other accounts on the
+PC. Windows asks nothing about a Microsoft account. The first run creates its own folder at
 `%LOCALAPPDATA%\ReelHaul`, and that is where the download engine, the site rules and its log live.
 
-Every release on this repository's **Releases** page carries those two files together with the digest of each, so you
-can check what arrived against what was published.
+## How it updates itself
+
+From release **v0.1.1** onward, ReelHaul keeps itself current. At open it reads the `latest.json` feed published
+with each release; when a newer version exists the window says so in plain words, and taking it downloads the new
+installer, checks its signature against a key compiled into the app, installs it quietly and reopens on the new
+version. The download engine and the site rules update on their own schedules, described below.
 
 ## Why the download is small
 
@@ -33,7 +40,8 @@ already has.
 
 ## Versions
 
-Each release is tagged `v0.1.0`, `v0.2.0` and so on, and the tag is where the published files came from. A release is
-never deleted: older versions stay downloadable, because deleting a release on GitHub deletes its files too.
+Each release is tagged `v0.1.0`, `v0.1.1`, `v0.1.2` and so on, and the tag is where the published files came from.
+A release is never deleted: older versions stay downloadable, because deleting a release on GitHub deletes its
+files too.
 
 Built on this machine with Tauri 2 on Windows; the app itself is written in Rust with a web front end.
